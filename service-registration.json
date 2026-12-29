@@ -1,0 +1,13 @@
+{
+  "vertical": "real8",
+  "services": [
+    {
+      "service_type": "real8:mls",
+      "telemetry_property": {
+        "slug": "mls",
+        "name": "Real8:MLS Telemetry"
+      },
+      "exposure": "internal"
+    }
+  ]
+}

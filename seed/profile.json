@@ -1,0 +1,34 @@
+{
+  "boards": [
+    {
+      "code": "T",
+      "name": "Toronto",
+      "feed_kind": "rets",
+      "feed_url": "https://rets.example.invalid/login",
+      "credential_ref": "backend://boards/toronto",
+      "active": true,
+      "resources": [
+        {
+          "code": "Property",
+          "classes": [
+            {
+              "code": "ResidentialProperty",
+              "fields": [
+                { "system_name": "MLS", "standard_name": "ListingKey", "visible_name": "MLS Number", "field_type": "Character" },
+                { "system_name": "Status", "standard_name": "StandardStatus", "visible_name": "Status", "field_type": "Character" },
+                { "system_name": "Street", "standard_name": "StreetNumber", "visible_name": "Street", "field_type": "Character" },
+                { "system_name": "StreetName", "standard_name": "StreetName", "visible_name": "Street Name", "field_type": "Character" },
+                { "system_name": "Municipality", "standard_name": "City", "visible_name": "Municipality", "field_type": "Character" },
+                { "system_name": "PostalCode", "standard_name": "PostalCode", "visible_name": "Postal Code", "field_type": "Character" },
+                { "system_name": "ListPrice", "standard_name": "ListPrice", "visible_name": "List Price", "field_type": "Decimal" },
+                { "system_name": "TaxAnnualAmount", "standard_name": "TaxAnnualAmount", "visible_name": "Tax", "field_type": "Decimal" },
+                { "system_name": "LivingArea", "standard_name": "LivingArea", "visible_name": "Living Area", "field_type": "Decimal" },
+                { "system_name": "BedroomsTotal", "standard_name": "BedroomsTotal", "visible_name": "Bedrooms", "field_type": "Integer" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
