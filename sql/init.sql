@@ -56,21 +56,25 @@ CREATE TABLE IF NOT EXISTS mls.fields (
 
 ALTER TABLE mls.boards ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.boards FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_boards_tenant ON mls.boards;
 CREATE POLICY mls_boards_tenant ON mls.boards
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE mls.resources ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.resources FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_resources_tenant ON mls.resources;
 CREATE POLICY mls_resources_tenant ON mls.resources
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE mls.classes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.classes FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_classes_tenant ON mls.classes;
 CREATE POLICY mls_classes_tenant ON mls.classes
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 ALTER TABLE mls.fields ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.fields FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_fields_tenant ON mls.fields;
 CREATE POLICY mls_fields_tenant ON mls.fields
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
@@ -96,10 +100,13 @@ CREATE INDEX IF NOT EXISTS idx_mls_outbox_unrelayed
     ON mls.outbox (created_at) WHERE relayed = false;
 ALTER TABLE mls.outbox ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.outbox FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_outbox_select ON mls.outbox;
 CREATE POLICY mls_outbox_select ON mls.outbox FOR SELECT
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS mls_outbox_insert ON mls.outbox;
 CREATE POLICY mls_outbox_insert ON mls.outbox FOR INSERT
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
+DROP POLICY IF EXISTS mls_outbox_update ON mls.outbox;
 CREATE POLICY mls_outbox_update ON mls.outbox FOR UPDATE
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id());
 
@@ -136,6 +143,7 @@ CREATE INDEX IF NOT EXISTS idx_mls_audit_journal_unpushed
     ON mls.audit_journal (created_at) WHERE pushed = false;
 ALTER TABLE mls.audit_journal ENABLE ROW LEVEL SECURITY;
 ALTER TABLE mls.audit_journal FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS mls_audit_journal_dml ON mls.audit_journal;
 CREATE POLICY mls_audit_journal_dml ON mls.audit_journal
     USING (sentin8_context_initialized() AND env_id = sentin8_current_env_id())
     WITH CHECK (sentin8_context_initialized() AND env_id = sentin8_current_env_id());

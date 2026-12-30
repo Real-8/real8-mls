@@ -12,8 +12,9 @@ use axum::Json;
 use sentin8::sdui::page::{AdminPage, AdminUiPage};
 use sentin8::sdui::response::AdminUiResponse;
 use sentin8::sdui::widget::{
-    FormFieldType, FormMethod, SduiWidget, TextAlign, WidgetCard, WidgetDataTable,
-    WidgetDataTableColumn, WidgetForm, WidgetFormField, WidgetText, WidgetTextType,
+    FormFieldOption, FormFieldType, FormMethod, SduiWidget, TextAlign, WidgetCard,
+    WidgetDataTable, WidgetDataTableColumn, WidgetForm, WidgetFormField, WidgetText,
+    WidgetTextType,
 };
 use sqlx::Row;
 use uuid::Uuid;
@@ -139,6 +140,36 @@ fn form_field(
     }
 }
 
+/// A form field carrying select options.
+fn form_field_with_options(
+    key: &str,
+    label: &str,
+    field_type: FormFieldType,
+    required: bool,
+    placeholder: Option<&str>,
+    help_text: Option<&str>,
+    options: Vec<FormFieldOption>,
+) -> WidgetFormField {
+    WidgetFormField {
+        options: Some(options),
+        ..form_field(key, label, field_type, required, placeholder, help_text)
+    }
+}
+
+/// The feed kinds a board may declare (`DESIGN.md` §3).
+fn feed_kind_options() -> Vec<FormFieldOption> {
+    vec![
+        FormFieldOption {
+            value: "rets".into(),
+            label: "RETS".into(),
+        },
+        FormFieldOption {
+            value: "ddf".into(),
+            label: "DDF".into(),
+        },
+    ]
+}
+
 /// Resolve one admin page definition, or `None` for an unknown route.
 ///
 /// Pure: no state, no authentication. The handler authorizes and then calls
@@ -208,13 +239,14 @@ pub fn page_definition(page: &str) -> Option<AdminUiPage> {
                             Some("Toronto"),
                             None,
                         ),
-                        form_field(
+                        form_field_with_options(
                             "feed_kind",
                             "Feed kind",
                             FormFieldType::Select,
                             true,
                             Some("rets"),
                             Some("rets or ddf"),
+                            feed_kind_options(),
                         ),
                         form_field(
                             "feed_url",

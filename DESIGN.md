@@ -60,12 +60,17 @@ Every table enables and forces row-level security on `env_id`; the handler sets 
 | `GET /v1/classes/{id}/fields` | `real8:mls:metadata:read` | List fields of a class |
 | `POST /v1/classes/{id}/fields` | `real8:mls:metadata:write` | Register one field |
 
-The operator surface (`/v1/admin/ui/{page}` and the admin data routes) reads the same schema. Emitted events:
+The operator surface (`/v1/admin/ui/{*page}` and the admin data routes) reads the same schema; the page path is a wildcard so a two-segment page (`boards/new`) resolves. Emitted events:
 
 | Event | When |
 |---|---|
 | `real8:mls:board:registered` | A board is registered or updated |
 | `real8:mls:class:registered` | A class and its fields are registered |
+
+A form select publishes its option list alongside the field: the boards form
+carries the `feed_kind` options (`rets`, `ddf`), so the operator can set a board's
+feed through the console and the option list is the contract between form and
+record.
 
 ## 5. Cross-Cutting Concerns
 
